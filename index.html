@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Générateur de Tables de Multiplication</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+    <header class="header">
+      <h1>Tables de <span class="accent">Multiplication</span></h1>
+      <p class="subtitle">Outil pédagogique interactif</p>
+    </header>
+
+    <main class="card">
+
+      <!-- Champ de saisie -->
+      <div class="form-group">
+        <label for="numInput" class="form-label">Nombre à multiplier</label>
+        <div class="input-row">
+          <input
+            type="number"
+            id="numInput"
+            class="form-input"
+            placeholder="Ex : 7 ou 2.5"
+            step="any"
+            aria-describedby="errMsg"
+          />
+          <button id="genBtn" class="btn btn-primary">Générer la table</button>
+          <button id="resetBtn" class="btn btn-secondary">Réinitialiser</button>
+        </div>
+        <p class="error-msg" id="errMsg" role="alert" aria-live="polite"></p>
+      </div>
+
+      <!-- Curseur de plage -->
+      <div class="range-group">
+        <label for="maxRange" class="form-label">
+          Afficher jusqu'à × <span id="maxOut">10</span>
+        </label>
+        <input type="range" id="maxRange" min="5" max="20" step="1" value="10" class="range-slider" />
+        <div class="range-labels">
+          <span>×5</span>
+          <span>×20</span>
+        </div>
+      </div>
+
+      <!-- Zone de résultats -->
+      <section aria-label="Résultats de la table" id="resultsSection">
+        <ul class="results-list" id="resultsList">
+          <li class="empty-state" id="emptyState">
+            <span class="empty-icon">✕</span>
+            <p>Saisissez un nombre pour afficher sa table.</p>
+          </li>
+        </ul>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
